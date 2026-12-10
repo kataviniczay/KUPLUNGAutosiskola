@@ -1,29 +1,384 @@
 <!DOCTYPE html>
 <html lang="hu">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>KUPLUNG Autósiskola</title>
-    <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="index.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VezessSzabadon Autósiskola — Magabiztos indulás az utakon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="app.js" defer></script>
 </head>
 <body>
-    <div class="box">
-        <section style="float: left; margin: 0px 5px 19.8px 5px;">
-            <img src="img/car-svgrepo-com.svg" alt="Logo" style="height: 70px;">
-        <p style="float: right; color: rgb(218,219,195); font-size: 2rem; ">KUPLUNG Autósiskola</p>
-        </section>
-        
-        <nav>
-            <a href="#">Főoldal</a>
-            <a href="#">Információk</a>
-            <a href="#">Képzések</a>
-            <a href="#">Oktatók</a>
-            <p class="profile-icon"><svg style="margin-bottom: 19.8px; color: rgb(218,219,195);" xmlns="http://www.w3.org/2000/svg" width="35" height="35" fill="currentColor" class="bi bi-person-circle" viewBox="0 0 16 16">
-            <path d="M11 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/>
-            <path fill-rule="evenodd" d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8m8-7a7 7 0 0 0-5.468 11.37C3.242 11.226 4.805 10 8 10s4.757 1.225 5.468 2.37A7 7 0 0 0 8 1"/>
-            </svg></p>
-        </nav>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="brand">
+        <span class="brand-mark" aria-hidden="true">V</span>
+        <span>Vezess<strong>Szabadon</strong></span>
+      </a>
+
+      <nav class="nav" aria-label="Fő navigáció">
+        <a href="#bemutatkozas">Rólunk</a>
+        <a href="#csomagok">Csomagok</a>
+        <a href="#autok">Autók</a>
+        <a href="#oktatok">Oktatók</a>
+        <a href="#kalkulator">Kalkulátor</a>
+      </nav>
+
+      <a href="jelentkezes.html" class="btn btn-sm">Jelentkezés</a>
     </div>
+  </header>
+
+  <main>
+    <!-- Rövid bemutatkozás / Hero -->
+    <section id="bemutatkozas" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">Nyugodt tempó • Átlátható feltételek</span>
+          <h1>Tanulj meg vezetni stresszmentesen, valódi forgalmi magabiztossággal.</h1>
+          <p class="lead">
+            A <strong>VezessSzabadon Autósiskolánál</strong> nem futószalagon oktatunk. Türelmes oktatókkal, modern, könnyen kezelhető autókkal és előre egyeztetett, rejtett díjaktól mentes ütemtervvel segítünk eljutni az első önálló kilométerekig.
+          </p>
+          <div class="hero-actions">
+            <a href="#csomagok" class="btn">Csomagok görgetése</a>
+            <a href="jelentkezes.html" class="btn btn-ghost">Tovább a jelentkezéshez</a>
+          </div>
+          <ul class="hero-stats" aria-label="Főbb mutatók">
+            <li><strong>92%</strong><span>sikeres forgalmi vizsga elsőre</span></li>
+            <li><strong>0 Ft</strong><span>rejtett adminisztrációs díj</span></li>
+            <li><strong>H–Sz</strong><span>rugalmas délutáni és szombati órák</span></li>
+          </ul>
+        </div>
+
+        <aside class="hero-card" aria-label="Kiemelt előnyök">
+          <div class="hero-badge">Kezdőknek is ideális</div>
+          <h2>Miért szeretik a tanulóink?</h2>
+          <ul class="check-list">
+            <li>Rugalmas időpontfoglalás munka és suli mellett</li>
+            <li>Online KRESZ-felkészülés saját tempóban</li>
+            <li>Tiszta, légkondicionált, kamerával felszerelt autók</li>
+            <li>Őszinte haladási visszajelzés minden óra végén</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Görgethető és szűrhető csomagok -->
+    <section id="csomagok" class="section">
+      <div class="container">
+        <div class="section-toolbar">
+          <div class="section-head">
+            <span class="eyebrow">Átlátható ajánlatok</span>
+            <h2>Kiemelt csomagok</h2>
+            <p>Görgesd végig a kártyákat, szűrj cél szerint, vagy kattints a csomagra a kalkulátorhoz.</p>
+          </div>
+
+          <div class="toolbar-controls">
+            <div class="filter-group" role="group" aria-label="Csomagok szűrése">
+              <button type="button" class="filter-btn active" data-filter="all">Mind</button>
+              <button type="button" class="filter-btn" data-filter="kezdo">Kezdőknek</button>
+              <button type="button" class="filter-btn" data-filter="ujrakezdo">Újrakezdőknek</button>
+            </div>
+
+            <div class="carousel-arrows" aria-label="Csomagok léptetése">
+              <button type="button" id="scrollLeftBtn" class="icon-btn" aria-label="Előző csomagok">←</button>
+              <button type="button" id="scrollRightBtn" class="icon-btn" aria-label="Következő csomagok">→</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="packagesTrack" class="packages-track" tabindex="0" aria-label="Görgethető csomaglista">
+          <article
+            class="card package-card"
+            data-category="kezdo"
+            data-package-name="KRESZ Start"
+            data-base-price="69000"
+          >
+            <div class="card-top">
+              <span class="tag">Alap • Kezdőknek</span>
+              <h3>KRESZ Start</h3>
+              <p class="price">69 000 Ft</p>
+            </div>
+            <p class="card-desc">Ideális, ha először az elméleti alapokat szeretnéd magabiztosan letudni.</p>
+            <ul class="feature-list">
+              <li>Teljes online KRESZ-tananyag és gyakorlótesztek</li>
+              <li>Személyes konzultációs alkalom</li>
+              <li>Ügyintézési segítség a vizsgajelentkezéshez</li>
+            </ul>
+            <button type="button" class="btn btn-outline full-width select-package-btn">
+              Csomag kiválasztása
+            </button>
+          </article>
+
+          <article
+            class="card package-card featured selected"
+            data-category="kezdo"
+            data-package-name="Teljes B-kategóriás Út"
+            data-base-price="389000"
+          >
+            <div class="card-top">
+              <span class="tag tag-accent">Legnépszerűbb • Kezdőknek</span>
+              <h3>Teljes B-kategóriás Út</h3>
+              <p class="price">389 000 Ft</p>
+            </div>
+            <p class="card-desc">Kényelmes, egyben tervezhető csomag elmélettől a forgalmi vizsgáig.</p>
+            <ul class="feature-list">
+              <li>Online KRESZ + 30 levezethető gyakorlati óra</li>
+              <li>Választható oktató és autó (manuális vagy automata)</li>
+              <li>Elsősegély-tanfolyam kedvezményes partneráron</li>
+            </ul>
+            <button type="button" class="btn full-width select-package-btn">
+              Kiválasztva a kalkulátorban
+            </button>
+          </article>
+
+          <article
+            class="card package-card"
+            data-category="ujrakezdo"
+            data-package-name="Vissza a volán mögé"
+            data-base-price="44000"
+          >
+            <div class="card-top">
+              <span class="tag">Újrakezdőknek</span>
+              <h3>Vissza a volán mögé</h3>
+              <p class="price">44 000 Ft <span>/ 5 óra</span></p>
+            </div>
+            <p class="card-desc">Jogosítvánnyal rendelkezőknek, akik rég vezettek vagy tartanak a forgalomtól.</p>
+            <ul class="feature-list">
+              <li>Belvárosi, körforgalmas és parkolási gyakorlás</li>
+              <li>Autópályás és esti vezetés igény szerint</li>
+              <li>Szorongásoldó, ítélkezésmentes vezetés</li>
+            </ul>
+            <button type="button" class="btn btn-outline full-width select-package-btn">
+              Csomag kiválasztása
+            </button>
+          </article>
+
+          <article
+            class="card package-card"
+            data-category="kezdo"
+            data-package-name="Automata Nyugalom"
+            data-base-price="415000"
+          >
+            <div class="card-top">
+              <span class="tag">Automata • Kezdőknek</span>
+              <h3>Automata Nyugalom</h3>
+              <p class="price">415 000 Ft</p>
+            </div>
+            <p class="card-desc">Kuplungolás nélkül, a forgalom olvasására és magabiztos döntésekre fókuszálva.</p>
+            <ul class="feature-list">
+              <li>Online KRESZ + 30 gyakorlati óra automata váltóval</li>
+              <li>Részletes városi és sávváltási felkészítés</li>
+              <li>Rugalmas órarend hétvégén is</li>
+            </ul>
+            <button type="button" class="btn btn-outline full-width select-package-btn">
+              Csomag kiválasztása
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Autók -->
+    <section id="autok" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Járműpark</span>
+          <h2>Autóink</h2>
+          <p>Könnyen átlátható, jól manőverezhető, rendszeresen karbantartott tanulóautók. Kattints egy autóra a megjelöléshez!</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card car-card selectable-card" data-car-name="Toyota Yaris Hybrid (manuális)">
+            <div class="car-visual car-visual-1" aria-hidden="true">
+              <span>B • Manuális</span>
+            </div>
+            <div class="car-body">
+              <h3>Toyota Yaris Hybrid</h3>
+              <p>Kis fordulókör, tolatókamera és finom kuplung — kezdők kedvence városi forgalomban.</p>
+              <div class="meta-pills">
+                <span>6 sebességes manuális</span>
+                <span>Klíma</span>
+                <span>Tolatókamera</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="card car-card selectable-card" data-car-name="Volkswagen Polo (automata)">
+            <div class="car-visual car-visual-2" aria-hidden="true">
+              <span>B • Automata</span>
+            </div>
+            <div class="car-body">
+              <h3>Volkswagen Polo</h3>
+              <p>Kényelmes üléspozíció és nyugodt haladás azoknak, akik a forgalmi helyzetekre fókuszálnának.</p>
+              <div class="meta-pills">
+                <span>Automata váltó</span>
+                <span>Visszagurulás-gátló</span>
+                <span>Parkolóradar</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="card car-card selectable-card" data-car-name="Suzuki Swift (manuális)">
+            <div class="car-visual car-visual-3" aria-hidden="true">
+              <span>B • Manuális</span>
+            </div>
+            <div class="car-body">
+              <h3>Suzuki Swift</h3>
+              <p>Fürge, átlátható karosszéria és pontos kormányzás szűkebb utcákhoz és párhuzamos parkoláshoz.</p>
+              <div class="meta-pills">
+                <span>5 sebességes manuális</span>
+                <span>Alacsony fogyasztás</span>
+                <span>Holttérfigyelő</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Oktatók -->
+    <section id="oktatok" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Csapatunk</span>
+          <h2>Oktatóink</h2>
+          <p>Emberek, akik türelemmel, világos magyarázatokkal és jó humorral kísérnek végig. Válassz szimpatikus oktatót!</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card instructor-card selectable-card" data-instructor-name="Kovács Nóra">
+            <div class="avatar avatar-1" aria-hidden="true">KN</div>
+            <h3>Kovács Nóra</h3>
+            <p class="role">Vezető szakoktató • 11 év tapasztalat</p>
+            <p>Különösen jól segít a lámpás kereszteződések és a parkolás magabiztos elsajátításában. Nyugodt, strukturált stílusban tanít.</p>
+          </article>
+
+          <article class="card instructor-card selectable-card" data-instructor-name="Tóth Péter">
+            <div class="avatar avatar-2" aria-hidden="true">TP</div>
+            <h3>Tóth Péter</h3>
+            <p class="role">Szakoktató • 8 év tapasztalat</p>
+            <p>Lépésről lépésre bontja le a forgalmi szituációkat, így még a legizgulósabb tanulók is gyorsan ráéreznek a ritmusra.</p>
+          </article>
+
+          <article class="card instructor-card selectable-card" data-instructor-name="Szabó Bence">
+            <div class="avatar avatar-3" aria-hidden="true">SB</div>
+            <h3>Szabó Bence</h3>
+            <p class="role">Szakoktató • 6 év tapasztalat</p>
+            <p>Újrakezdők és rutinszerzők specialistája; gyakorlatias tanácsokkal készít fel a mindennapi városi és országúti vezetésre.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interaktív csomag- és órakalkulátor (űrlap nélkül) -->
+    <section id="kalkulator" class="section section-alt">
+      <div class="container">
+        <div class="card calc-card calc-wide">
+          <div class="calc-top">
+            <div>
+              <span class="eyebrow">Interaktív tervező</span>
+              <h2>Becsült csomagkalkulátor</h2>
+              <p class="card-desc">
+                Állítsd be, hány extra gyakorlóórával számolnál (9 200 Ft / óra), és nézd meg a kiválasztásod összegzését.
+              </p>
+            </div>
+            <a href="jelentkezes.html" class="btn">Tovább a regisztrációhoz</a>
+          </div>
+
+          <div class="slider-block">
+            <div class="slider-label-row">
+              <label for="extraHoursRange">Plusz gyakorlóórák</label>
+              <strong id="extraHoursValue">0 óra</strong>
+            </div>
+            <input
+              id="extraHoursRange"
+              type="range"
+              min="0"
+              max="20"
+              step="1"
+              value="0"
+            />
+            <div class="quick-hours">
+              <button type="button" class="mini-btn" data-hours="0">0 óra</button>
+              <button type="button" class="mini-btn" data-hours="4">+4 óra</button>
+              <button type="button" class="mini-btn" data-hours="8">+8 óra</button>
+              <button type="button" class="mini-btn" data-hours="12">+12 óra</button>
+            </div>
+          </div>
+
+          <dl class="summary-list">
+            <div>
+              <dt>Csomag</dt>
+              <dd id="summaryPackage">Teljes B-kategóriás Út</dd>
+            </div>
+            <div>
+              <dt>Autó</dt>
+              <dd id="summaryCar">Még nincs kiválasztva</dd>
+            </div>
+            <div>
+              <dt>Oktató</dt>
+              <dd id="summaryInstructor">Még nincs kiválasztva</dd>
+            </div>
+          </dl>
+
+          <div class="total-box">
+            <span>Tájékoztató végösszeg</span>
+            <strong id="estimatedTotal">389 000 Ft</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Lábléc elérhetőségekkel és vevőszolgálattal -->
+  <footer id="kapcsolat" class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="brand brand-light">
+          <span class="brand-mark" aria-hidden="true">V</span>
+          <span>Vezess<strong>Szabadon</strong></span>
+        </a>
+        <p>
+          Korszerű autósiskola átlátható feltételekkel és emberközpontú oktatással.
+        </p>
+      </div>
+
+      <div>
+        <h3>Elérhetőségek</h3>
+        <ul class="footer-list">
+          <li><strong>Cím:</strong> 1065 Budapest, Nagymező utca 24.</li>
+          <li><strong>Telefon:</strong> <a href="tel:+3615550194">+36 1 555 0194</a></li>
+          <li><strong>E-mail:</strong> <a href="mailto:hello@vezessszabadon.hu">hello@vezessszabadon.hu</a></li>
+        </ul>
+      </div>
+
+      <div class="support-box">
+        <h3>Vevőszolgálat és iroda</h3>
+        <p class="support-hours">
+          <strong>Ügyfélszolgálat:</strong> H–P 08:00–18:00, Szo 09:00–13:00
+        </p>
+        <p>
+          Kérdésed van a beiratkozással, vizsgákkal vagy óramódosítással kapcsolatban? Írj vagy hívj bizalommal — munkanapokon 4 órán belül válaszolunk.
+        </p>
+        <button type="button" id="toggleSupportTipBtn" class="btn btn-sm btn-accent">
+          Vevőszolgálati gyorstippek
+        </button>
+        <p id="supportTipBox" class="support-tip" hidden>
+          Tipp: A beiratkozáshoz személyi igazolványra, lakcímkártyára és alapfokú iskolai végzettséget igazoló okiratra lesz szükséged.
+        </p>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <span>© 2026 VezessSzabadon Autósiskola Kft. Minden jog fenntartva.</span>
+      <div class="footer-links">
+        <a href="jelentkezes.html">Regisztráció</a>
+        <a href="#bemutatkozas">Adatkezelés</a>
+        <a href="#csomagok">ÁSZF</a>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>
